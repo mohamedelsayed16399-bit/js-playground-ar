@@ -1,0 +1,12 @@
+{
+  "name": "ملعب الجافاسكربت",
+  "short_name": "ملعب الجافاسكربت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": []
+}
