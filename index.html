@@ -23,6 +23,9 @@ button.run{background:#22c55e;color:#04210f;font-weight:700}button.act{backgroun
 .keys{display:flex;gap:5px;padding:5px 8px;background:#0b1325;direction:ltr;overflow-x:auto}.keys button{padding:7px 11px;font:15px ui-monospace,monospace}
 </style><style>/* simfix-2026-12-06 tap targets: min touch size 40x40px (simulation #5) */
 button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:40px;min-width:40px}
+</style><style>/* sim-fix3: 200% zoom / narrow viewport overflow */
+header{flex-wrap:wrap}
+header h1{min-width:0}
 </style></head><body>
 <header><h1>🧪 ملعب الجافاسكربت</h1><button id="bSn">أمثلة</button><button id="bSh">مشاركة</button><button class="run" id="bRun">▶ شغّل</button></header>
 <div class="tabs" id="tabs"></div>
