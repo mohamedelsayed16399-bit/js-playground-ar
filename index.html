@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f172a"><title>ملعب الجافاسكربت</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="description" content="ملعب الجافاسكربت — مشروع عربي في المتصفح (لعبة 3D)">
+<meta name="description" content="ملعب الجافاسكربت — اكتب كود جافاسكربت وشغّله فوراً في المتصفح، مع أمثلة جاهزة وتبويبات ومشاركة.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
 body{background:#0f172a;color:#e2e8f0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -72,9 +72,8 @@ $('bSh').onclick=async()=>{const u=location.origin+location.pathname+'#'+btoa(un
 SN.forEach(s=>{const d=document.createElement('div');d.className='it';d.innerHTML='<b></b><small></small>';d.firstChild.textContent=s[0];d.lastChild.textContent=s[1];d.onclick=()=>{S.tabs[S.cur].c=$('code').value;S.tabs.push({n:s[0],c:s[2]});S.cur=S.tabs.length-1;load();$('sn').style.display='none'};$('snl').append(d)});
 $('bSn').onclick=()=>$('sn').style.display='flex';$('bCl').onclick=()=>$('sn').style.display='none';
 load();window.T={run,S:()=>S};
-</script><script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
 </script>
+<!-- تسجيل الـ Service Worker بيتم مرة واحدة من install.js -->
 <!-- زر تثبيت التطبيق (PWA) -->
 <button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
 <div id="pwa-install-help" hidden>
