@@ -40,6 +40,10 @@ const SN=[
 ['ترتيب وبحث','sort و find','const p=[{n:"علي",a:30},{n:"سارة",a:25},{n:"أحمد",a:35}];\nconsole.log(p.sort((x,y)=>x.a-y.a).map(x=>x.n));\nconsole.log(p.find(x=>x.a>30));\nconsole.log(Object.groupBy?Object.groupBy(p,x=>x.a>28?"كبير":"صغير"):"no groupBy");'],
 ['Canvas رسم','ارسم على صفحة','document.body.style.margin=0;\nconst c=document.createElement("canvas");c.width=300;c.height=150;document.body.append(c);\nconst x=c.getContext("2d");\nfor(let i=0;i<40;i++){x.fillStyle=`hsl(${i*9},80%,55%)`;x.beginPath();x.arc(150+Math.cos(i/3)*i*3,75+Math.sin(i/3)*i*1.6,6,0,7);x.fill()}\nconsole.log("تم الرسم");'],
 ['Regex و نصوص','تعبيرات نمطية','const s="اتصل على 0100-123-4567 أو 0111-765-4321";\nconsole.log(s.match(/\\d{4}-\\d{3}-\\d{4}/g));\nconsole.log("hello world".replace(/\\b\\w/g,c=>c.toUpperCase()));'],
+['Set و Map','مجموعات بدون تكرار','const a=[1,2,2,3,3,3,4];\nconsole.log([...new Set(a)]);\nconst m=new Map();\nm.set("مصر","القاهرة").set("السعودية","الرياض");\nconsole.log(m.get("مصر"), m.size);\nfor(const [k,v] of m) console.log(k,"->",v);'],
+['تفكيك و Spread','destructuring','const p={n:"سارة",a:25,city:"القاهرة"};\nconst {n,a,...rest}=p;\nconsole.log(n,a,rest);\nconst x=[1,2,3], y=[...x,4,5];\nconsole.log(y);\nconsole.log(Math.max(...y));'],
+['تواريخ','Date وتنسيق عربي','const d=new Date();\nconsole.log(d.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));\nconsole.log(d.toLocaleTimeString("ar-EG"));\nconst add=(days)=>{const n=new Date(d);n.setDate(n.getDate()+days);return n};\nconsole.log("بعد أسبوع:",add(7).toLocaleDateString("ar-EG"));'],
+['JSON وتخزين','حفظ واسترجاع','const data={name:"أحمد",scores:[10,20,30],when:Date.now()};\nconst s=JSON.stringify(data);\nconsole.log(s);\nconst back=JSON.parse(s);\nconsole.log(back.scores.reduce((x,y)=>x+y,0));\nconsole.log(structuredClone?structuredClone(data):"no clone");'],
 ];
 const KEYS=['{','}','(',')','[',']',';','=>','"',"'",'`','.','=','Tab'];
 let S;try{S=JSON.parse(localStorage.jsp)}catch(e){}
