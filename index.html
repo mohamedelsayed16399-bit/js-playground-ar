@@ -36,6 +36,16 @@ header h1{min-width:0}
 <div id="sn"><div><h3>أمثلة جاهزة</h3><div id="snl"></div><button id="bCl" style="width:100%">إغلاق</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
+/* muse-fix: safe storage wrapper — falls back to memory when localStorage is blocked */
+window.museLS=(function(){var mem={},ls=null;try{ls=window.localStorage;ls.setItem('__muse_t','1');ls.removeItem('__muse_t');}catch(e){ls=null;}
+function keys(){try{return ls?Object.keys(ls):Object.keys(mem);}catch(e){return Object.keys(mem);}}
+return{
+ getItem:function(k){try{var v=ls?ls.getItem(k):null;return v!==null&&v!==undefined?v:(k in mem?mem[k]:null);}catch(e){return k in mem?mem[k]:null;}},
+ setItem:function(k,v){mem[k]=String(v);try{if(ls)ls.setItem(k,v);}catch(e){}},
+ removeItem:function(k){delete mem[k];try{if(ls)ls.removeItem(k);}catch(e){}},
+ key:function(i){var ks=keys();return i<ks.length?ks[i]:null;},
+ get length(){return keys().length;}
+};})();
 const SN=[
 ['مربعات الأرقام','map / filter / reduce','const a=[1,2,3,4,5,6];\nconsole.log(a.map(x=>x*x));\nconsole.log(a.filter(x=>x%2==0));\nconsole.log("المجموع:",a.reduce((s,x)=>s+x,0));'],
 ['فيبوناتشي','تكرار ودالة','function fib(n){return n<2?n:fib(n-1)+fib(n-2)}\nfor(let i=0;i<12;i++)console.log(i,fib(i));\nconsole.time("t");fib(25);console.timeEnd("t");'],
@@ -51,10 +61,10 @@ const SN=[
 ['JSON وتخزين','حفظ واسترجاع','const data={name:"أحمد",scores:[10,20,30],when:Date.now()};\nconst s=JSON.stringify(data);\nconsole.log(s);\nconst back=JSON.parse(s);\nconsole.log(back.scores.reduce((x,y)=>x+y,0));\nconsole.log(structuredClone?structuredClone(data):"no clone");'],
 ];
 const KEYS=['{','}','(',')','[',']',';','=>','"',"'",'`','.','=','Tab'];
-let S;try{S=JSON.parse(localStorage.jsp)}catch(e){}
+let S;try{S=JSON.parse(museLS.getItem('jsp'))}catch(e){}
 if(!S||!S.tabs||!S.tabs.length)S={cur:0,tabs:[{n:'مرحبا',c:SN[0][2]}]};
 const h=location.hash.slice(1);if(h){try{const c=decodeURIComponent(escape(atob(h)));S.tabs.push({n:'مشارك',c});S.cur=S.tabs.length-1;history.replaceState(null,'',location.pathname)}catch(e){}}
-const sv=()=>localStorage.jsp=JSON.stringify(S);
+const sv=()=>museLS.setItem('jsp',JSON.stringify(S));
 function tabs(){$('tabs').innerHTML='';S.tabs.forEach((t,i)=>{const d=document.createElement('div');d.className='tab'+(i==S.cur?' on':'');d.textContent=t.n;d.onclick=()=>{S.tabs[S.cur].c=$('code').value;S.cur=i;load()};d.ondblclick=()=>{const n=prompt('اسم التبويب',t.n);if(n){t.n=n;sv();tabs()}};if(S.tabs.length>1){const x=document.createElement('b');x.textContent='✕';x.onclick=e=>{e.stopPropagation();if(confirm('حذف التبويب؟')){S.tabs.splice(i,1);S.cur=Math.min(S.cur,S.tabs.length-1);load()}};d.append(x)}$('tabs').append(d)});const a=document.createElement('div');a.className='tab';a.textContent='＋';a.onclick=()=>{S.tabs[S.cur].c=$('code').value;S.tabs.push({n:'ملف '+(S.tabs.length+1),c:''});S.cur=S.tabs.length-1;load()};$('tabs').append(a)}
 function load(){$('code').value=S.tabs[S.cur].c;lines();tabs();sv()}
 function lines(){const n=$('code').value.split('\n').length;let s='';for(let i=1;i<=n;i++)s+=i+'\n';$('ln').textContent=s;$('ln').scrollTop=$('code').scrollTop}
@@ -77,7 +87,8 @@ addEventListener('error',e=>__p('error',e.message+(e.lineno>__O?' (سطر '+(e.l
 addEventListener('message',e=>{if(fr&&e.source===fr.contentWindow&&e.data&&e.data.t){log(e.data.a,e.data.t=='error'?'err':e.data.t=='warn'?'warn':e.data.t=='info'?'info':'')}});
 $('bRun').onclick=run;$('bClr').onclick=()=>{$('out').innerHTML='';$('st').textContent='جاهز'};
 $('bFmt').onclick=()=>{let ind=0;const o=$('code').value.split('\n').map(l=>l.trim()).map(l=>{if(/^[}\])]/.test(l))ind=Math.max(0,ind-1);const r='  '.repeat(ind)+l;const op=(l.match(/[{(\[]/g)||[]).length,cl=(l.match(/[})\]]/g)||[]).length;ind=Math.max(0,ind+op-cl+(/^[}\])]/.test(l)?1:0));return r});$('code').value=o.join('\n');$('code').dispatchEvent(new Event('input'))};
-$('bSh').onclick=async()=>{const u=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent($('code').value)));try{await navigator.clipboard.writeText(u);$('st').textContent='تم نسخ رابط المشاركة'}catch(e){prompt('انسخ الرابط',u)}};
+function showLinkBox(u){let b=$('linkBox');if(!b){b=document.createElement('div');b.id='linkBox';b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#111c33;border:1px solid #334155;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center';b.innerHTML='<input readonly aria-label="رابط المشاركة" style="flex:1;min-width:0;background:#0b1220;color:#e2e8f0;border:1px solid #1e293b;border-radius:8px;padding:10px;font:13px monospace;direction:ltr"><button>إغلاق</button>';b.querySelector('button').onclick=()=>b.remove();document.body.append(b)}const i=b.querySelector('input');i.value=u;i.focus();i.select();$('st').textContent='انسخ الرابط من الصندوق اللي تحت'}
+$('bSh').onclick=async()=>{const u=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent($('code').value)));try{await navigator.clipboard.writeText(u);$('st').textContent='تم نسخ رابط المشاركة'}catch(e){showLinkBox(u)}};
 SN.forEach(s=>{const d=document.createElement('div');d.className='it';d.innerHTML='<b></b><small></small>';d.firstChild.textContent=s[0];d.lastChild.textContent=s[1];d.onclick=()=>{S.tabs[S.cur].c=$('code').value;S.tabs.push({n:s[0],c:s[2]});S.cur=S.tabs.length-1;load();$('sn').style.display='none'};$('snl').append(d)});
 $('bSn').onclick=()=>$('sn').style.display='flex';$('bCl').onclick=()=>$('sn').style.display='none';
 load();window.T={run,S:()=>S};
