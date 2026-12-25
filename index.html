@@ -83,7 +83,14 @@ function run(){S.tabs[S.cur].c=$('code').value;sv();$('out').innerHTML='';if(fr)
 for(const k of['log','info','warn','error'])console[k]=(...a)=>__p(k,a.map(__f).join(' '));
 console.table=d=>__p('log',__f(d));console.time=l=>__T[l||'d']=performance.now();console.timeEnd=l=>__p('info',(l||'d')+': '+(performance.now()-__T[l||'d']).toFixed(2)+'ms');
 addEventListener('error',e=>__p('error',e.message+(e.lineno>__O?' (سطر '+(e.lineno-__O)+')':'')));addEventListener('unhandledrejection',e=>__p('error','Promise: '+__f(e.reason)));<\/script>`;
- const head='<!doctype html><html><body>'+pre.replace('__OFF','0');const off=head.split('\n').length+1;fr.srcdoc=head.replace('const __O=0;','const __O='+off+';')+'<script>try{\n'+code+'\n}catch(e){__p("error",e.message)}<\/script></body></html>';
+ const head='<!doctype html><html><body>'+pre.replace('__OFF','0');const off=head.split('\n').length+1;fr.srcdoc=head.replace('const __O=0;','const __O='+off+';')+'<script>try{\n'+code+'\n}catch(e){__p("error",e.message)}<\/script>
+<!-- apk-install-btn:v1 -->
+<div id="apkInstallBtn" dir="rtl" style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0b7a43,#12a35c);color:#fff;border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:system-ui,sans-serif;max-width:94vw">
+<a href="https://mohamedelsayed16399-bit.github.io/js-playground-ar/apk/js-playground-ar.apk" download style="color:#fff;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap">📲 ثبّت التطبيق على موبايلك</a>
+<button aria-label="إخفاء" onclick="try{sessionStorage.setItem('apkBtnDismissed','1')}catch(e){};document.getElementById('apkInstallBtn').remove()" style="background:rgba(255,255,255,.25);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;flex:none">×</button>
+</div>
+<script>(function(){try{var n=(window.Capacitor&&((Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||Capacitor.Plugins))||location.protocol==='capacitor:'||location.protocol==='file:'||document.referrer.indexOf('android-app://')===0;if(n||sessionStorage.getItem('apkBtnDismissed')){var e=document.getElementById('apkInstallBtn');if(e)e.remove();}}catch(e){}})();</script>
+</body></html>';
  const t0=performance.now();$('st').textContent='شغّال…';document.body.append(fr);clearTimeout(tm);tm=setTimeout(()=>{$('st').textContent='انتهى ('+Math.round(performance.now()-t0)+'ms)'},400)}
 addEventListener('message',e=>{if(fr&&e.source===fr.contentWindow&&e.data&&e.data.t){log(e.data.a,e.data.t=='error'?'err':e.data.t=='warn'?'warn':e.data.t=='info'?'info':'')}});
 $('bRun').onclick=run;$('bClr').onclick=()=>{$('out').innerHTML='';$('st').textContent='جاهز'};
